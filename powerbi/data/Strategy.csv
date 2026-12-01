@@ -1,0 +1,4 @@
+Strategy,Strategy order,Description
+Margin protection (chosen),1,Rule 1 + rule 2 margin: more cover when prices are high
+Value (tested),2,Rule 1 + rule 2 value: more cover when prices are low
+Standard ladder,3,"Catch-up ladder to 80%, the benchmark"

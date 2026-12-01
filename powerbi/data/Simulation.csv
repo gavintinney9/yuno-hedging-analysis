@@ -1,0 +1,4 @@
+Strategy,Strategy order,Chance of costing over EUR 1m more,Worst 5% extra cost EUR,1-in-20 extra cost EUR,Average saving EUR,Share of futures cheaper than ladder
+Margin protection (chosen),1,0.0325,58681.33842211962,861926.1789850829,1930.9974422513917,0.5067
+Rule 1 only,2,0.0438,1527893.4471065402,916999.8628143747,-2894.0775128263726,0.6169
+Value (tested),3,0.1697,2667263.215753615,2142256.9167001303,-3537.611460830082,0.5778

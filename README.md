@@ -40,6 +40,8 @@ chosen before running the rule 2 backtest.
    reshuffled real 2024 to 2025 moves, and a mean-reverting model.
 5. **Checks.** Whole lots (1,000 th/d), month-average purchase prices, and other rule
    settings.
+6. **Dashboard.** A Power BI replay of the hedge month by month: position, value,
+   discipline and alerts, for each strategy. See `powerbi/BUILD_GUIDE.md`.
 
 No rule sees the price it trades at. Every decision uses prices up to the day before.
 
@@ -52,8 +54,10 @@ No rule sees the price it trades at. Every decision uses prices up to the day be
 | `run_rule1.py` | Standard ladder and rule 1: workbook layouts, purchase log, sensitivity grid, chart |
 | `run_rule2.py` | Rule 2 margin vs value: backtest, purchase log, major events, sensitivity grid, simulations, charts |
 | `run_sensitivities.py` | Whole-lots and month-average price checks |
+| `export_powerbi.py` | Writes the tables the Power BI dashboard reads, to `powerbi/data/` |
 | `tests/test_hedging.py` | Hand-checked numbers, rule behaviour, a no-hindsight test, simulator check, headline results |
 | `outputs/` | Every CSV and chart the scripts produce |
+| `powerbi/` | Dashboard data, theme and build guide (`powerbi/BUILD_GUIDE.md`) |
 | `data/` | Where the exercise workbook goes (not included, see `data/README.md`) |
 
 ## How to run it
@@ -72,11 +76,12 @@ Put `Hedging-Exercise-Oct-2026.xlsx` in `data/`, then run the scripts in order:
 python run_rule1.py          # standard ladder and rule 1
 python run_rule2.py          # rule 2 margin vs value and the simulations (about 15 seconds)
 python run_sensitivities.py  # whole lots and month-average checks
+python export_powerbi.py     # tables for the Power BI dashboard
 python -m pytest             # tests
 ```
 
-Results go to `outputs/`. The simulations use a fixed seed, so every run gives the same
-numbers.
+Results go to `outputs/`, and the dashboard tables go to `powerbi/data/`. The simulations
+use a fixed seed, so every run gives the same numbers.
 
 ## Conventions
 

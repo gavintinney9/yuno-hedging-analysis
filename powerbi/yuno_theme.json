@@ -1,0 +1,23 @@
+{
+  "name": "Yuno Hedging",
+  "dataColors": ["#0E7C86", "#C9822B", "#8C96A0", "#12263A", "#7FB8BE", "#E2B57A", "#C4CBD2", "#4A6B85"],
+  "foreground": "#12202E",
+  "foregroundNeutralSecondary": "#55606B",
+  "foregroundNeutralTertiary": "#8C96A0",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F5F7",
+  "backgroundNeutral": "#E6F2F3",
+  "tableAccent": "#0E7C86",
+  "good": "#0E7C86",
+  "neutral": "#C9822B",
+  "bad": "#B03A2E",
+  "maximum": "#0E7C86",
+  "center": "#E6F2F3",
+  "minimum": "#FFFFFF",
+  "textClasses": {
+    "callout": { "fontSize": 24, "fontFace": "Arial", "color": "#12263A" },
+    "title": { "fontSize": 12, "fontFace": "Arial", "color": "#12202E" },
+    "header": { "fontSize": 12, "fontFace": "Arial", "color": "#12202E" },
+    "label": { "fontSize": 10, "fontFace": "Arial", "color": "#12202E" }
+  }
+}
