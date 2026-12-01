@@ -1,0 +1,5 @@
+season,final_hedged_standard,final_pct_standard,final_wap_standard,delivery_avg_outturn_standard,realised_hedge_pnl_eur_standard,all_in_cost_c_th_standard,final_hedged_rule1,final_pct_rule1,final_wap_rule1,delivery_avg_outturn_rule1,realised_hedge_pnl_eur_rule1,all_in_cost_c_th_rule1,improvement_eur
+S24,80000.0,0.8,156.0,93.06,-9214418.376,143.412,80000.0,0.8,156.0,93.06,-9214418.376,143.412,0.0
+W24,120000.0,0.8,136.842,133.426,-746227.966,136.159,120000.0,0.8,136.889,133.426,-756438.391,136.196,-10210.424
+S25,80000.0,0.8,111.078,95.63,-2261530.17,107.988,80000.0,0.8,111.519,95.63,-2326119.455,108.341,-64589.285
+W25,120000.0,0.8,118.382,100.155,-3980789.157,114.737,120000.0,0.8,117.31,100.155,-3746690.225,113.879,234098.932

@@ -1,0 +1,31 @@
+price_model,strategy,avg_saving_vs_standard_eur,median_saving_vs_standard_eur,share_of_futures_cheaper_than_standard,worst5pct_extra_cost_vs_standard_eur,one_in_20_extra_cost_vs_standard_eur,chance_over_1m_worse_than_standard,cost_sd_eur
+Random walk (no trend),Standard ladder,-0.0,-0.0,0.0,0.0,0.0,0.0,11739957.99073578
+Random walk (no trend),Rule 1 only,-2894.0775128263726,122221.43103485554,0.6169,1527893.4471065402,916999.8628143747,0.0438,11911887.565835103
+Random walk (no trend),Rule 2 margin only,3421.8202295712226,-140257.9767029509,0.4182,-1968205.9521720111,1041776.4594784265,0.0589,11498565.715258803
+Random walk (no trend),Rule 2 value only,-893.8871865326875,109314.50863330066,0.5628,1648863.170093134,1291063.9880267086,0.0879,11866687.294637771
+Random walk (no trend),Rule 1 + Rule 2 margin,1930.9974422513917,7458.450567856431,0.5067,58681.33842211962,861926.1789850829,0.0325,11816086.151934264
+Random walk (no trend),Rule 1 + Rule 2 value,-3537.611460830082,217062.36954678595,0.5778,2667263.215753615,2142256.9167001303,0.1697,11885322.424884692
+"Real 2024-25 daily moves, reshuffled",Standard ladder,-0.0,-0.0,0.0,0.0,0.0,0.0,11668478.142433085
+"Real 2024-25 daily moves, reshuffled",Rule 1 only,20290.574393917494,147060.71898011863,0.6414,1570176.2863100022,899437.292367028,0.0433,11866871.10485576
+"Real 2024-25 daily moves, reshuffled",Rule 2 margin only,-21635.25884684064,-173851.7930978164,0.4008,-2103911.378639877,1070367.0597231179,0.0648,11381151.089092778
+"Real 2024-25 daily moves, reshuffled",Rule 2 value only,19906.045350352502,141461.34860577434,0.5817,1786393.7308289558,1299382.1806879293,0.0821,11845432.90357497
+"Real 2024-25 daily moves, reshuffled",Rule 1 + Rule 2 margin,3897.9586875973523,4551.103704877198,0.5037,-55799.06983055174,813079.2280517969,0.0289,11719770.03168699
+"Real 2024-25 daily moves, reshuffled",Rule 1 + Rule 2 value,34237.45446823684,265829.3158777654,0.5983,2882764.6121623516,2146098.2674435517,0.1608,11898979.870050395
+"Mean-reverting, half-life 6 months",Standard ladder,-0.0,-0.0,0.0,0.0,0.0,0.0,5667408.7651866535
+"Mean-reverting, half-life 6 months",Rule 1 only,277938.2605755515,291125.0907035917,0.8752,-57586.42664730549,179007.60297861436,0.0015,5642864.711419558
+"Mean-reverting, half-life 6 months",Rule 2 margin only,-462700.5836037556,-467506.2496418357,0.1343,142635.25951501727,1204278.8047298598,0.1066,5686175.709895395
+"Mean-reverting, half-life 6 months",Rule 2 value only,465805.4825386448,470529.83118741214,0.862,-232426.74181939662,292693.42969559785,0.0022,5607333.63102767
+"Mean-reverting, half-life 6 months",Rule 1 + Rule 2 margin,-174117.57183596518,-141106.5019204244,0.3339,184579.3932273835,877434.612635567,0.0325,5703709.143272191
+"Mean-reverting, half-life 6 months",Rule 1 + Rule 2 value,737254.1789967159,770305.2458170056,0.879,-393688.5456840098,384656.0120115531,0.0091,5544282.532167809
+"Mean-reverting, half-life 1 year",Standard ladder,-0.0,,,,,,
+"Mean-reverting, half-life 1 year",Rule 1 only,191863.6164861479,,,,,,
+"Mean-reverting, half-life 1 year",Rule 2 margin only,-318067.6135194023,,,,,,
+"Mean-reverting, half-life 1 year",Rule 2 value only,326909.850979684,,,,,,
+"Mean-reverting, half-life 1 year",Rule 1 + Rule 2 margin,-122294.95442775784,,,,,,
+"Mean-reverting, half-life 1 year",Rule 1 + Rule 2 value,520501.3954609727,,,,,,
+"Mean-reverting, half-life 2 years",Standard ladder,-0.0,,,,,,
+"Mean-reverting, half-life 2 years",Rule 1 only,114514.04755729077,,,,,,
+"Mean-reverting, half-life 2 years",Rule 2 margin only,-189008.49088957068,,,,,,
+"Mean-reverting, half-life 2 years",Rule 2 value only,203419.5141928911,,,,,,
+"Mean-reverting, half-life 2 years",Rule 1 + Rule 2 margin,-78696.88087460365,,,,,,
+"Mean-reverting, half-life 2 years",Rule 1 + Rule 2 value,327260.75841895444,,,,,,
