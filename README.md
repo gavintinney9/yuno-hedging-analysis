@@ -57,7 +57,7 @@ No rule sees the price it trades at. Every decision uses prices up to the day be
 | `export_powerbi.py` | Writes the tables the Power BI dashboard reads, to `powerbi/data/` |
 | `tests/test_hedging.py` | Hand-checked numbers, rule behaviour, a no-hindsight test, simulator check, headline results |
 | `outputs/` | Every CSV and chart the scripts produce |
-| `powerbi/` | Dashboard data, theme and build guide (`powerbi/BUILD_GUIDE.md`) |
+| `powerbi/` | The Power BI file, its data, theme, build guide, a PDF export and page screenshots |
 | `data/` | Where the exercise workbook goes (not included, see `data/README.md`) |
 
 ## How to run it
@@ -82,6 +82,33 @@ python -m pytest             # tests
 
 Results go to `outputs/`, and the dashboard tables go to `powerbi/data/`. The simulations
 use a fixed seed, so every run gives the same numbers.
+
+## Dashboard
+
+A Power BI dashboard built on the tables from `export_powerbi.py`. An as-at slider replays
+the hedge month by month, so each page only shows what was known at that date, and the
+strategy tiles switch between margin protection, value and the standard ladder.
+
+| Page | What it shows |
+|---|---|
+| Position | Hedge % against target and band, WAP against market, and open volume, by season |
+| Value | MtM and realised P&L by season, and the cumulative saving against the standard ladder |
+| Discipline | Every purchase checked against the model, against a shadow standard ladder, and the trade log |
+| Alerts | MtM past a limit, cover behind the ladder, cover outside its band, off-model trades and missing prices |
+
+Alert limits default to €5m of MtM and 5 points of cover behind the ladder, and both can be
+changed with sliders. At March 2026 margin protection shows 6 alerts, no off-model trades and
+no missing prices.
+
+The Power BI file is in `powerbi/`. Open it in Power BI Desktop and refresh to reload the
+CSVs from `powerbi/data/`. If the repo is in a different folder, update the file paths first
+(Transform data > Data source settings). `powerbi/yuno_hedging_dashboard.pdf` is a PDF export of all four
+pages, and `powerbi/BUILD_GUIDE.md` explains how it was built step by step.
+
+![Position page](powerbi/screenshots/1_position.png)
+![Value page](powerbi/screenshots/2_value.png)
+![Discipline page](powerbi/screenshots/3_discipline.png)
+![Alerts page](powerbi/screenshots/4_alerts.png)
 
 ## Conventions
 
