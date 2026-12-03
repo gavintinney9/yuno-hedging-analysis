@@ -4,30 +4,6 @@ What this file does
 -------------------
 Runs every strategy across thousands of simulated price futures. Each future starts from
 the real 1 April 2024 prices and the inherited positions.
-
-Why it was added
-----------------
-The backtest is one price path, so a rule can look good just because of the order events
-happened in. Simulating many futures shows what each rule does to the average cost and,
-more importantly, to the bad outcomes. This is what the margin vs value choice rests on.
-
-How it stays honest
--------------------
-run_paths() is a fast copy of hedging.run() that handles all futures at once.
-validate() checks it reproduces hedging.run() to the cent on the real price history, so
-the simulation is only trusted if it matches the main model.
-
-Price models (all start from the actual 1 April 2024 forward prices)
--------------------------------------------------------------------
-- gbm:       random walk with no trend (today's forward is the best guess of the future
-             price). Volatility and correlation are measured from the workbook prices.
-             This is the main model.
-- bootstrap: the real W25 daily moves from 2024-25, reshuffled in 10-day blocks so the
-             big-move spells are kept, trend removed and scaled to each season's volatility.
-- meanrev:   prices pulled back towards the 1 April 2024 level (half-life 6 months). This
-             is the world where "buy cheap, wait when dear" pays, so it is the fair test
-             for the value version.
-During delivery the same process continues and its average is the day-ahead settlement.
 """
 from __future__ import annotations
 
