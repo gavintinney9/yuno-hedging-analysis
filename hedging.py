@@ -1,4 +1,4 @@
-"""Core hedging model for the Yuno Energy NBP gas hedging exercise.
+"""Core hedging model.
 
 What this file does
 -------------------
@@ -9,23 +9,7 @@ mark-to-market (MtM) after each month. Every other script builds on this one.
 Why it is written this way
 --------------------------
 One engine runs every strategy (standard ladder, rule 1, rule 2 and their mixes), so the
-comparisons are like for like: only the rule changes, never the plumbing.
-
-Conventions (agreed during the exercise and listed in the presentation notes)
------------------------------------------------------------------------------
-- It is 1 April 2024. The April 2024 positions are inherited and taken as given.
-- One purchase a month from May 2024, on the first trading day, at that day's season
-  forward price. Purchases are made OTC, because they are smaller than the ICE screen
-  minimum of 5,000 th/d.
-- Each row is the position after that month's purchase.
-- Hedging finishes in the month before delivery (September for winters, March for summers).
-- Standard ladder = catch-up purchases: (target - inherited) / purchases remaining, so every
-  season lands exactly on 80% in the month before delivery.
-- MtM = (market - WAP) / 100 x volume x days, in EUR (c/th treated as euro cents).
-    before delivery: market = month-average forward price for that season, days = season days
-    during delivery: market = month-average outturn (all calendar days), days = month days
-- The optimised rules only see prices up to the trading day BEFORE each purchase, so no
-  rule can use the price it is about to trade at (no hindsight).
+comparisons are like for like.
 """
 from __future__ import annotations
 
@@ -43,7 +27,7 @@ REPORT_MONTHS = pd.date_range("2024-04-01", "2026-03-01", freq="MS")
 
 @dataclass(frozen=True)
 class Season:
-    """One delivery season and its starting (inherited) position from the workbook."""
+    """One delivery season and its starting position from the workbook."""
     name: str
     column: str
     start: pd.Timestamp
@@ -113,9 +97,6 @@ def first_trading_day(series: pd.Series, month: pd.Timestamp) -> pd.Timestamp:
 
 def round_lot(x, lot: float):
     """Round to the nearest whole lot, halves rounded up (2,500 -> 3,000 for 1,000 lots).
-
-    Only used by the whole-lots check. Works on single numbers and numpy arrays. The tiny
-    extra stops float noise such as 2,499.9999999 from rounding the wrong way.
     """
     return np.floor(np.asarray(x, dtype=float) / lot + 0.5 + 1e-9) * lot
 
@@ -134,7 +115,7 @@ def make_rule1(window: int = 60, scale: float = 0.10, fmin: float = 0.5, fmax: f
     """Rule 1: buy more when the price is below its recent average, less when above.
 
     Why: it changes the timing of purchases (not the total), so the hedge is built more
-    cheaply on average without ending anywhere other than the target.
+    cheaply on average while still ending up at the target.
 
     base purchase = remaining gap / purchases remaining (recalculated every month)
     signal d      = last close before the purchase / trailing 60-day average - 1
@@ -169,7 +150,7 @@ def make_rule1(window: int = 60, scale: float = 0.10, fmin: float = 0.5, fmax: f
             else:
                 raise ValueError(mode)
         info["multiplier"] = mult
-        # Never buy more than the gap, so a big multiplier can't overshoot the target.
+        # Never buy more than the gap, so a big multiplier can't exceed the target.
         return min(base * mult, gap), info
 
     return sizing
