@@ -1,4 +1,4 @@
-# Packages the analysis needs. Install with: pip install -r requirements.txt
+
 pandas>=2.0
 numpy>=1.24
 matplotlib>=3.7
