@@ -1,4 +1,4 @@
-"""Step 5: write the tidy tables the Power BI dashboard reads.
+"""Step 5: write the tables the Power BI dashboard reads.
 
 What this file does
 -------------------
@@ -81,8 +81,6 @@ rows = []
 for k, r in res.items():
     lo, hi = STRATEGIES[k]["band"]
     r = r.copy()
-    # Rule 2 only sets a target in purchase months, so carry it forward. Before the first
-    # purchase (April 2024) and for the fixed-target ladder the target is the 80% policy.
     if "target_pct" in r:
         r["target_pct"] = r.groupby("season")["target_pct"].ffill()
     else:
