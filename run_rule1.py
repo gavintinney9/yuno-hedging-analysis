@@ -5,13 +5,13 @@ What this file does
 - Runs the standard (catch-up) ladder and writes it in the workbook layout.
 - Runs rule 1 (buy more below the 60-day average, less above) and logs every purchase.
 - Compares the two season by season.
-- Tests rule 1 across a grid of settings, to check the result isn't down to one lucky choice.
+- Tests rule 1 across multiple settings, to check the result isn't down to one lucky choice.
 - Draws the rule 1 vs standard ladder chart.
 
 Why it was added
 ----------------
-The standard ladder is the benchmark everything else is measured against. Rule 1 was built
-and checked first, before rule 2 existed.
+The standard ladder is the benchmark. Rule 1 was built
+and checked first before rule 2 was decided on.
 
 Run with: python run_rule1.py   (outputs go to outputs/)
 """
