@@ -4,22 +4,8 @@ What this file does
 -------------------
 (a) Whole lots: every monthly target and purchase rounded to the nearest 1,000 th/d (one
     ICE lot, halves up), with each next purchase sized on the actual rounded position.
-    Answers "can you really trade 3,727.27 th/d?" The main results stay unrounded, because
-    the exercise's own ladder uses fractional amounts (1/18 of 120,000 = 6,666.67 th/d).
 (b) Month-average price: exactly the same decisions and volumes, but each purchase priced
-    at that month's average forward price, as if spread evenly over the month. Answers
-    "does the result depend on the first-of-the-month prices?" Every strategy, including
-    the standard ladder, uses the same price basis. The main results keep the first trading
-    day, because one trade at one price is what a desk would actually do.
-    Also measures how often simulated futures move as much as the backtest did.
-
-Why it was added
-----------------
-Both are questions an interviewer is likely to ask. Running them shows the choice of
-margin protection holds in both cases, even where the backtest order changes.
-
-Before anything runs, the simulator is checked against the main model for both versions.
-
+    at that month's average forward price, as if spread evenly over the month.
 Run with: python run_sensitivities.py   (outputs go to outputs/)
 """
 from pathlib import Path
@@ -129,7 +115,7 @@ def trade_log(res):
 
 
 def trade_stats(log):
-    """Trade sizes in lots, months with no trade, and how many trades are below the ICE screen minimum."""
+    """Trade sizes in lots, months with no trade, and how many trades are below the ICE minimum."""
     rows = []
     for k, g in log.groupby("Strategy", sort=False):
         lots = g["Lots (1,000 th/d)"]
@@ -146,11 +132,6 @@ def trade_stats(log):
 
 def monte_carlo(futures):
     """Random-walk simulation, unrounded vs whole lots.
-
-    Headline benchmark: the exercise's standard ladder as defined (unrounded). Rounding
-    the ladder as well happens to front-load it (S25 up to 1.6 points ahead of its
-    unrounded path), which improves its own worst case and shifts every like-for-like
-    comparison, so that version is reported separately.
     """
     paths, settle, cal, spot = futures
     cost = {}
@@ -252,10 +233,6 @@ def trade_stats_b(log):
 
 def monte_carlo_b(futures):
     """Random-walk simulation, first trading day vs month average.
-
-    Headline: like for like (both the strategy and the standard ladder averaged). The cross
-    case (strategy averaged, standard ladder on the first day) mixes the strategy effect with
-    the averaging effect, so it is reported only for completeness.
     """
     paths, settle, cal, spot = futures
     cost = {}
@@ -277,9 +254,6 @@ def monte_carlo_b(futures):
 
 
 def swing_b(cost, bt_b):
-    """How unusual is the backtest's change? For each future, the change in saving against
-    the standard ladder (like for like) when moving from first-day to month-average prices,
-    plus the change in the margin-minus-value gap."""
     def saving(k, basis):
         return cost[(STD, basis)] - cost[(k, basis)]
 
