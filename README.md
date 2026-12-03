@@ -105,11 +105,6 @@ CSVs from `powerbi/data/`. If the repo is in a different folder, update the file
 (Transform data > Data source settings). `powerbi/yuno_hedging_dashboard.pdf` is a PDF export of all four
 pages, and `powerbi/BUILD_GUIDE.md` explains how it was built step by step.
 
-![Position page](powerbi/screenshots/1_position.png)
-![Value page](powerbi/screenshots/2_value.png)
-![Discipline page](powerbi/screenshots/3_discipline.png)
-![Alerts page](powerbi/screenshots/4_alerts.png)
-
 ## Conventions
 
 - It is 1 April 2024. Purchases run from May 2024 and finish the month before delivery.
